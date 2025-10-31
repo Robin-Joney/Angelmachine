@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANGEL MACHINE ⚙️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #020024 0%, #000000 100%);
+    }
+
+    .stars {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: transparent url("https://i.imgur.com/YKY28eT.png") repeat;
+      animation: moveStars 60s linear infinite;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-600px); }
+    }
+
+    .intro {
+      position: absolute;
+      top: 20px;
+      text-align: center;
+      font-size: 2.2em;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #00ffff, 0 0 40px #ff00ff;
+      animation: flicker 3s infinite;
+      z-index: 3;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.3; }
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      transition: all 1s ease;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px cyan, 0 0 25px magenta;
+      margin-bottom: 25px;
+    }
+
+    input[type="date"] {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #00ffff;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+      margin-bottom: 40px;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    .button {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at center, #00ffff 0%, #0000aa 100%);
+      color: white;
+      font-size: 1.3em;
+      cursor: pointer;
+      box-shadow: 0 0 40px cyan;
+      transition: all 0.4s ease;
+      overflow: hidden;
+      z-index: 3;
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .button::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #00ffff, #ff00ff, #00ffff);
+      animation: spin 3s linear infinite;
+      z-index: -1;
+      filter: blur(12px);
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 70px magenta;
+    }
+
+    .button:active {
+      transform: scale(0.95);
+    }
+
+    .result {
+      font-size: 1.8em;
+      margin-top: 40px;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    .warp-flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      opacity: 0;
+      z-index: 999;
+      animation: flash 1s forwards;
+    }
+
+    @keyframes flash {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="intro">⚙️ ANGEL MACHINE ⚙️</div>
+
+  <div class="container" id="main-container">
+    <h1>Enter Your Birth Date to Activate Time Travel</h1>
+    <input type="date" id="dob">
+    <br><br>
+    <button class="button" onclick="activateAngelMachine()">⚡ Time Travel ⚡</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <audio id="warpSound" src="https://assets.mixkit.co/sfx/preview/mixkit-fast-rocket-whoosh-1714.mp3" preload="auto"></audio>
+
+  <script>
+    function activateAngelMachine() {
+      const dobInput = document.getElementById("dob").value;
+      if (!dobInput) {
+        alert("Please enter your Date of Birth before activating the Angel Machine!");
+        return;
+      }
+
+      const dob = new Date(dobInput);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      const newAge = age - 1;
+
+      document.getElementById('warpSound').play();
+
+      const flash = document.createElement('div');
+      flash.classList.add('warp-flash');
+      document.body.appendChild(flash);
+
+      const container = document.getElementById("main-container");
+      container.classList.add("fade-out");
+
+      setTimeout(() => {
+        container.innerHTML = `
+          <h1>🌀 ANGEL MACHINE Activated</h1>
+          <p class="result show">You have time-traveled! Your new age is <strong>${newAge}</strong> 👶</p>
+          <button class="button" onclick="location.reload()">⏪ Return to Present</button>
+        `;
+        container.classList.remove("fade-out");
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
